@@ -1,0 +1,19 @@
+services:
+  inventory-service:
+    build: ./inventory-service
+    ports:
+      - "4002:4002"
+
+  payment-service:
+    build: ./payment-service
+    ports:
+      - "4001:4001"
+    depends_on:
+      - inventory-service
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "4000:4000"
+    depends_on:
+      - payment-service
